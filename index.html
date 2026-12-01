@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>أنس أبوالفتوح | الهوية البصرية والتسويق</title>
+  <title>أنس أبوالفتوح</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -15,10 +15,9 @@
       --accent: #38bdf8;
       --glass-bg: rgba(255, 255, 255, 0.08);
       --glass-border: rgba(255, 255, 255, 0.18);
-      --glass-hover: rgba(255, 255, 255, 0.14);
+      --glass-hover: rgba(255, 255, 255, 0.15);
       --text-main: #ffffff;
-      --text-muted: rgba(255, 255, 255, 0.72);
-      --card-radius: 28px;
+      --text-muted: rgba(255, 255, 255, 0.74);
     }
 
     * {
@@ -30,14 +29,13 @@
 
     body {
       font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at 15% 20%, var(--bg-mid), transparent 50%),
+      background: radial-gradient(circle at 15% 20%, var(--bg-mid), transparent 52%),
                   radial-gradient(circle at 85% 80%, var(--bg-start), transparent 55%),
                   var(--bg-end);
       background-color: var(--bg-end);
       color: var(--text-main);
       min-height: 100dvh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
@@ -45,11 +43,10 @@
       position: relative;
     }
 
-    /* Ambient Apple Glass Orbs */
     .orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(80px);
+      filter: blur(85px);
       z-index: 0;
       pointer-events: none;
       opacity: 0.45;
@@ -69,15 +66,14 @@
       left: -80px;
     }
 
-    /* Main Glass Container */
-    .container {
+    .card {
       width: 100%;
       max-width: 440px;
       background: var(--glass-bg);
       backdrop-filter: blur(28px) saturate(180%);
       -webkit-backdrop-filter: blur(28px) saturate(180%);
       border: 1px solid var(--glass-border);
-      border-radius: var(--card-radius);
+      border-radius: 28px;
       padding: 28px 20px 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       position: relative;
@@ -85,23 +81,21 @@
       text-align: center;
     }
 
-    /* Profile Avatar */
-    .avatar-wrap {
+    .avatar-box {
       width: 96px;
       height: 96px;
       margin: 0 auto 14px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.1));
+      background: linear-gradient(135deg, rgba(255,255,255,0.65), rgba(255,255,255,0.12));
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
       cursor: pointer;
       user-select: none;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .avatar-wrap:active {
+    .avatar-box:active {
       transform: scale(0.95);
     }
-    .avatar-wrap img {
+    .avatar-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -109,25 +103,23 @@
       display: block;
     }
 
-    /* Name & Verified Badge */
-    .name-row {
+    .name-wrap {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       margin-bottom: 6px;
     }
-    .name-row h1 {
+    .name-wrap h1 {
       font-size: 1.35rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
     }
-    .verified-badge {
+    .badge {
       width: 19px;
       height: 19px;
       color: #38bdf8;
-      flex-shrink: 0;
       display: inline-flex;
+      flex-shrink: 0;
     }
 
     .bio {
@@ -138,19 +130,18 @@
       max-width: 340px;
     }
 
-    /* Social Icons Grid / Row */
     .socials {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 11px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
-    .socials.list-layout {
+    .socials.list-mode {
       flex-direction: column;
       align-items: stretch;
     }
-    .social-btn {
+    .social-link {
       width: 48px;
       height: 48px;
       border-radius: 16px;
@@ -161,109 +152,100 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      transition: all 0.25s ease;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: all 0.22s ease;
     }
-    .socials.list-layout .social-btn {
+    .socials.list-mode .social-link {
       width: 100%;
-      height: 48px;
       padding: 0 16px;
       justify-content: flex-start;
       gap: 12px;
     }
-    .social-btn:hover, .social-btn:active {
+    .social-link:hover, .social-link:active {
       background: var(--glass-hover);
       transform: translateY(-2px);
       border-color: rgba(255, 255, 255, 0.35);
     }
-    .social-btn svg {
+    .social-link svg {
       width: 22px;
       height: 22px;
       flex-shrink: 0;
     }
-    .social-label {
+    .social-text {
       display: none;
       font-size: 0.92rem;
       font-weight: 500;
     }
-    .socials.list-layout .social-label {
+    .socials.list-mode .social-text {
       display: inline;
     }
 
-    /* Works Slider Section */
-    .works-section {
+    .works-box {
       text-align: right;
     }
-    .section-header {
+    .works-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
       padding: 0 4px;
     }
-    .section-header h2 {
+    .works-head h2 {
       font-size: 0.95rem;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.9);
     }
-    .slider-controls {
+    .nav-btns {
       display: flex;
       gap: 6px;
     }
-    .slider-btn {
+    .nav-btn {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.2);
       background: rgba(255,255,255,0.08);
       color: #fff;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
     }
 
-    .works-track {
+    .slider {
       display: flex;
       gap: 12px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
-      padding-bottom: 6px;
       scrollbar-width: none;
+      padding-bottom: 4px;
     }
-    .works-track::-webkit-scrollbar {
+    .slider::-webkit-scrollbar {
       display: none;
     }
-    .work-slide {
+    .slide {
       flex: 0 0 155px;
       height: 235px;
       border-radius: 18px;
       overflow: hidden;
       position: relative;
       scroll-snap-align: start;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.25);
       cursor: pointer;
-      transition: transform 0.25s ease;
     }
-    .work-slide:active {
-      transform: scale(0.97);
-    }
-    .work-slide img {
+    .slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .work-caption {
+    .slide-title {
       position: absolute;
       inset: auto 0 0 0;
       padding: 24px 10px 10px;
       background: linear-gradient(to top, rgba(0,0,0,0.82), transparent);
       font-size: 0.78rem;
       font-weight: 500;
-      color: #fff;
       text-align: right;
     }
 
@@ -271,9 +253,9 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0,0,0,0.86);
       backdrop-filter: blur(16px);
-      z-index: 900;
+      z-index: 2000;
       display: none;
       align-items: center;
       justify-content: center;
@@ -286,191 +268,185 @@
       max-width: 100%;
       max-height: 82dvh;
       border-radius: 20px;
-      border: 1px solid rgba(255,255,255,0.25);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
     }
 
-    /* Password Modal */
-    .modal-backdrop {
+    /* Login Modal */
+    .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 17, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      z-index: 1000;
+      background: rgba(4, 7, 15, 0.8);
+      backdrop-filter: blur(14px);
+      z-index: 3000;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-    .modal-backdrop.open {
+    .overlay.open {
       display: flex;
     }
-    .login-box {
+    .login-card {
       width: 100%;
       max-width: 340px;
-      background: rgba(24, 30, 48, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #131b2e;
+      border: 1px solid rgba(255,255,255,0.18);
       border-radius: 24px;
       padding: 24px 20px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
     }
-    .login-box h3 {
+    .login-card h3 {
       font-size: 1.1rem;
       margin-bottom: 6px;
     }
-    .login-box p {
+    .login-card p {
       font-size: 0.82rem;
       color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-    .input-field {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.92rem;
-      outline: none;
-      margin-bottom: 10px;
-    }
-    .input-field:focus {
-      border-color: var(--accent);
-    }
-    .btn {
-      padding: 10px 16px;
-      border-radius: 13px;
-      border: none;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #07131f;
-      width: 100%;
-    }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-    }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.22);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-    .error-msg {
-      color: #f87171;
-      font-size: 0.8rem;
-      margin-bottom: 10px;
-      display: none;
+      margin-bottom: 14px;
     }
 
-    /* Fullscreen Admin Dashboard Drawer */
-    .admin-panel {
+    /* Dashboard */
+    .dashboard {
       position: fixed;
       inset: 0;
-      background: #0b101d;
-      z-index: 1100;
+      background: #090e1a;
+      z-index: 4000;
       display: none;
       flex-direction: column;
-      overflow: hidden;
     }
-    .admin-panel.open {
+    .dashboard.open {
       display: flex;
     }
-    .admin-topbar {
+    .dash-top {
       padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .admin-topbar h2 {
+    .dash-top h2 {
       font-size: 1.05rem;
-      font-weight: 700;
     }
-    .admin-tabs {
+    .dash-tabs {
       display: flex;
       gap: 6px;
       padding: 10px 16px;
-      background: rgba(255, 255, 255, 0.03);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
       overflow-x: auto;
+      background: rgba(255,255,255,0.02);
     }
-    .tab-btn {
-      padding: 8px 14px;
+    .d-tab {
+      padding: 8px 13px;
       border-radius: 12px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
-      white-space: nowrap;
       cursor: pointer;
+      white-space: nowrap;
     }
-    .tab-btn.active {
-      background: rgba(56, 189, 248, 0.16);
+    .d-tab.active {
+      background: rgba(56,189,248,0.16);
       color: #38bdf8;
-      border-color: rgba(56, 189, 248, 0.35);
+      border-color: rgba(56,189,248,0.35);
     }
-    .admin-body {
+    .dash-content {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 16px calc(32px + env(safe-area-inset-bottom));
+      padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
       max-width: 640px;
       width: 100%;
       margin: 0 auto;
     }
-    .tab-pane {
+    .d-pane {
       display: none;
     }
-    .tab-pane.active {
+    .d-pane.active {
       display: block;
     }
-    .form-group {
+
+    .field {
       margin-bottom: 14px;
       text-align: right;
     }
-    .form-group label {
+    .field label {
       display: block;
       font-size: 0.82rem;
       color: var(--text-muted);
       margin-bottom: 6px;
     }
-    .color-grid {
+    .inp {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.07);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .inp:focus {
+      border-color: var(--accent);
+    }
+    select.inp option {
+      background: #131b2e;
+      color: #fff;
+    }
+
+    .btn {
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-main {
+      background: var(--accent);
+      color: #06131f;
+      width: 100%;
+    }
+    .btn-sec {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+    }
+    .btn-red {
+      background: rgba(239,68,68,0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.35);
+    }
+
+    .colors-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
-    .color-item {
+    .color-box {
       background: rgba(255,255,255,0.05);
-      padding: 10px;
-      border-radius: 14px;
       border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 0.82rem;
     }
-    .color-item input[type="color"] {
+    .color-box input {
       width: 34px;
       height: 28px;
       border: none;
       background: none;
       cursor: pointer;
     }
-    .item-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+
+    .row-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
       border-radius: 16px;
       padding: 12px;
       margin-bottom: 10px;
@@ -479,16 +455,16 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .item-info {
+    .row-meta {
       flex: 1;
       min-width: 0;
       text-align: right;
     }
-    .item-info strong {
+    .row-meta strong {
       display: block;
       font-size: 0.9rem;
     }
-    .item-info span {
+    .row-meta span {
       display: block;
       font-size: 0.76rem;
       color: var(--text-muted);
@@ -496,29 +472,27 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .item-actions {
+    .row-btns {
       display: flex;
-      align-items: center;
       gap: 5px;
       flex-shrink: 0;
     }
-    .mini-btn {
+    .s-btn {
       padding: 6px 9px;
       border-radius: 9px;
       border: 1px solid rgba(255,255,255,0.15);
       background: rgba(255,255,255,0.08);
       color: #fff;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       cursor: pointer;
     }
 
-    /* Floating Admin Toggle Button (Only visible AFTER login) */
-    .floating-admin-btn {
+    .fab {
       position: fixed;
       bottom: calc(18px + env(safe-area-inset-bottom));
       left: 18px;
-      z-index: 950;
-      background: #38bdf8;
+      z-index: 3500;
+      background: var(--accent);
       color: #06131f;
       border: none;
       border-radius: 999px;
@@ -526,14 +500,14 @@
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 700;
-      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.45);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
       cursor: pointer;
       display: none;
+    }
+    .fab.show {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-    .floating-admin-btn.visible {
-      display: inline-flex;
     }
   </style>
 </head>
@@ -542,172 +516,165 @@
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
 
-  <!-- Main Landing Card -->
-  <main class="container" id="mainCard">
-    <div class="avatar-wrap" id="avatarTrigger" title="الصورة الشخصية">
-      <img id="profileAvatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="الصورة الشخصية">
+  <main class="card">
+    <div class="avatar-box" id="avatarBtn" title="الصورة الشخصية">
+      <img id="uiAvatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="أنس أبوالفتوح">
     </div>
 
-    <div class="name-row">
-      <h1 id="profileName">أنس أبوالفتوح</h1>
-      <span class="verified-badge" id="verifiedBadge" title="حساب موثق">
+    <div class="name-wrap">
+      <h1 id="uiName">أنس أبوالفتوح</h1>
+      <span class="badge" id="uiBadge" title="موثق">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
         </svg>
       </span>
     </div>
 
-    <p class="bio" id="profileBio">مصمم هويات بصرية ومدير تسويق رقمي — أصنع علامات تجارية متكاملة تجمع بين البساطة والأثر.</p>
+    <p class="bio" id="uiBio">مصمم هويات بصرية ومدير تسويق رقمي — أصنع علامات تجارية متكاملة تجمع بين البساطة والأثر.</p>
 
-    <div id="dynamicSections"></div>
+    <div id="uiSections"></div>
   </main>
 
-  <!-- Image Lightbox -->
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
     <img id="lightboxImg" src="" alt="معاينة العمل">
   </div>
 
-  <!-- Password Login Modal -->
-  <div class="modal-backdrop" id="loginModal">
-    <div class="login-box">
-      <h3>لوحة التحكم الخاصة</h3>
-      <p>أدخل كلمة المرور للوصول إلى إعدادات الصفحة</p>
-      <input type="password" id="passwordInput" class="input-field" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter') verifyPassword()">
-      <div class="error-msg" id="loginError">كلمة المرور غير صحيحة</div>
-      <button type="button" class="btn btn-primary" onclick="verifyPassword()">دخول</button>
-      <button type="button" class="btn btn-secondary" style="width:100%; margin-top:8px;" onclick="closeLoginModal()">إلغاء</button>
+  <!-- Password Modal -->
+  <div class="overlay" id="loginOverlay">
+    <div class="login-card">
+      <h3>دخول لوحة التحكم</h3>
+      <p>أدخل كلمة المرور لفتح لوحة التحكم والتعديل</p>
+      <input type="password" id="passInput" class="inp" style="margin-bottom:10px;" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter') checkPass()">
+      <div id="passErr" style="color:#f87171; font-size:0.8rem; margin-bottom:10px; display:none;">كلمة المرور غير صحيحة</div>
+      <button type="button" class="btn btn-main" onclick="checkPass()">فتح لوحة التحكم</button>
+      <button type="button" class="btn btn-sec" style="width:100%; margin-top:8px;" onclick="closeLogin()">إغلاق</button>
     </div>
   </div>
 
-  <!-- Floating Admin Button (Appears ONLY after successful login) -->
-  <button type="button" class="floating-admin-btn" id="floatingAdminBtn" onclick="openAdminPanel()">
-    <span>⚙️</span>
-    <span>فتح لوحة التحكم</span>
-  </button>
+  <button type="button" class="fab" id="fabBtn" onclick="openDash()">⚙️ لوحة التحكم</button>
 
-  <!-- Admin Dashboard -->
-  <div class="admin-panel" id="adminPanel">
-    <div class="admin-topbar">
+  <!-- Dashboard Panel -->
+  <div class="dashboard" id="dashPanel">
+    <div class="dash-top">
       <h2>لوحة التحكم</h2>
       <div style="display:flex; gap:8px;">
-        <button type="button" class="btn btn-secondary" onclick="closeAdminPanel()">معاينة الصفحة</button>
-        <button type="button" class="btn btn-danger" onclick="logoutAdmin()">خروج</button>
+        <button type="button" class="btn btn-sec" onclick="closeDash()">معاينة</button>
+        <button type="button" class="btn btn-red" onclick="lockDash()">خروج</button>
       </div>
     </div>
 
-    <div class="admin-tabs">
-      <button type="button" class="tab-btn active" onclick="switchTab('identity', this)">الهوية والألوان</button>
-      <button type="button" class="tab-btn" onclick="switchTab('socials', this)">الحسابات والترتيب</button>
-      <button type="button" class="tab-btn" onclick="switchTab('works', this)">سلايدر أعمالي</button>
-      <button type="button" class="tab-btn" onclick="switchTab('export', this)">حفظ ورفع لجيتهاب</button>
+    <div class="dash-tabs">
+      <button type="button" class="d-tab active" onclick="setTab('profile', this)">الهوية والتنسيق</button>
+      <button type="button" class="d-tab" onclick="setTab('accounts', this)">الحسابات</button>
+      <button type="button" class="d-tab" onclick="setTab('portfolio', this)">أعمالي</button>
+      <button type="button" class="d-tab" onclick="setTab('publish', this)">حفظ وتصدير</button>
     </div>
 
-    <div class="admin-body">
-      <!-- Tab 1: Identity & Colors -->
-      <div class="tab-pane active" id="tab-identity">
-        <div class="form-group">
-          <label>رابط الصورة الشخصية (URL أو Base64)</label>
-          <input type="text" id="editAvatar" class="input-field" oninput="updateLiveState()">
+    <div class="dash-content">
+      <!-- Profile & Layout -->
+      <div class="d-pane active" id="pane-profile">
+        <div class="field">
+          <label>الاسم</label>
+          <input type="text" id="fName" class="inp" oninput="syncFromInputs()">
         </div>
-        <div class="form-group">
-          <label>الاسم المعروض</label>
-          <input type="text" id="editName" class="input-field" oninput="updateLiveState()">
-        </div>
-        <div class="form-group" style="display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,0.05); padding:10px 14px; border-radius:14px;">
-          <span style="font-size:0.86rem;">إظهار علامة التوثيق بجانب الاسم</span>
-          <input type="checkbox" id="editVerified" onchange="updateLiveState()" style="width:18px; height:18px;">
-        </div>
-        <div class="form-group">
+        <div class="field">
           <label>النبذة التعريفية</label>
-          <textarea id="editBio" class="input-field" rows="3" oninput="updateLiveState()"></textarea>
+          <textarea id="fBio" class="inp" rows="3" oninput="syncFromInputs()"></textarea>
         </div>
-        <div class="form-group">
+        <div class="field">
+          <label>رابط الصورة الشخصية</label>
+          <input type="text" id="fAvatar" class="inp" oninput="syncFromInputs()">
+        </div>
+        <div class="field" style="display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,0.05); padding:10px 14px; border-radius:14px;">
+          <span style="font-size:0.86rem;">علامة التوثيق بجانب الاسم</span>
+          <input type="checkbox" id="fBadge" onchange="syncFromInputs()" style="width:18px; height:18px;">
+        </div>
+        <div class="field">
           <label>طريقة عرض الحسابات</label>
-          <select id="editSocialLayout" class="input-field" onchange="updateLiveState()">
-            <option value="grid">أيقونات زجاجية متجاورة (Grid)</option>
-            <option value="list">قائمة أزرار كاملة العرض (List)</option>
+          <select id="fLayout" class="inp" onchange="syncFromInputs()">
+            <option value="grid">أيقونات متجاورة</option>
+            <option value="list">قائمة أزرار بالاسم والرابط</option>
           </select>
         </div>
-        <div class="form-group">
-          <label>ترتيب عناصر الصفحة الرئيسية</label>
-          <select id="editSectionOrder" class="input-field" onchange="updateLiveState()">
+        <div class="field">
+          <label>ترتيب العناصر في الصفحة</label>
+          <select id="fOrder" class="inp" onchange="syncFromInputs()">
             <option value="socials-first">الحسابات أولاً ثم أعمالي</option>
             <option value="works-first">أعمالي أولاً ثم الحسابات</option>
           </select>
         </div>
-        <div class="form-group">
+        <div class="field">
           <label>ألوان الهوية والخلفية</label>
-          <div class="color-grid">
-            <div class="color-item"><span>لون التمييز</span><input type="color" id="editAccent" oninput="updateLiveState()"></div>
-            <div class="color-item"><span>خلفية 1</span><input type="color" id="editBgStart" oninput="updateLiveState()"></div>
-            <div class="color-item"><span>خلفية 2</span><input type="color" id="editBgMid" oninput="updateLiveState()"></div>
-            <div class="color-item"><span>خلفية أساسية</span><input type="color" id="editBgEnd" oninput="updateLiveState()"></div>
+          <div class="colors-grid">
+            <div class="color-box"><span>لون التمييز</span><input type="color" id="cAccent" oninput="syncFromInputs()"></div>
+            <div class="color-box"><span>خلفية 1</span><input type="color" id="cStart" oninput="syncFromInputs()"></div>
+            <div class="color-box"><span>خلفية 2</span><input type="color" id="cMid" oninput="syncFromInputs()"></div>
+            <div class="color-box"><span>خلفية أساسية</span><input type="color" id="cEnd" oninput="syncFromInputs()"></div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 2: Social Accounts -->
-      <div class="tab-pane" id="tab-socials">
-        <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:16px; border:1px solid rgba(255,255,255,0.1); margin-bottom:16px;">
-          <h4 style="font-size:0.9rem; margin-bottom:10px;">إضافة أو تعديل حساب</h4>
-          <input type="hidden" id="socialEditIndex" value="-1">
-          <div class="form-group">
-            <label>المنصة</label>
-            <select id="socialPlatform" class="input-field">
-              <option value="whatsapp">واتساب (WhatsApp)</option>
-              <option value="instagram">انستجرام (Instagram)</option>
-              <option value="tiktok">تيك توك (TikTok)</option>
-              <option value="snapchat">سناب شات (Snapchat)</option>
-              <option value="facebook">فيسبوك (Facebook)</option>
-              <option value="behance">بيهانس (Behance)</option>
-              <option value="x">منصة X (تويتر)</option>
-              <option value="linkedin">لينكدإن (LinkedIn)</option>
-              <option value="website">موقع إلكتروني / رابط</option>
+      <!-- Social Accounts -->
+      <div class="d-pane" id="pane-accounts">
+        <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:16px; padding:14px; margin-bottom:16px;">
+          <h4 id="accFormTitle" style="font-size:0.92rem; margin-bottom:10px; text-align:right;">إضافة حساب جديد</h4>
+          <input type="hidden" id="accEditIdx" value="-1">
+          <div class="field">
+            <label>اسم الحساب / العنوان</label>
+            <input type="text" id="accLabel" class="inp" placeholder="مثال: واتساب، انستجرام، متجري...">
+          </div>
+          <div class="field">
+            <label>الأيقونة</label>
+            <select id="accPlatform" class="inp">
+              <option value="whatsapp">واتساب</option>
+              <option value="instagram">انستجرام</option>
+              <option value="tiktok">تيك توك</option>
+              <option value="snapchat">سناب شات</option>
+              <option value="facebook">فيسبوك</option>
+              <option value="behance">بيهانس</option>
+              <option value="x">منصة X</option>
+              <option value="linkedin">لينكدإن</option>
+              <option value="website">رابط / موقع</option>
             </select>
           </div>
-          <div class="form-group">
+          <div class="field">
             <label>الرابط أو رقم الواتساب (مثال: 966500000000)</label>
-            <input type="text" id="socialUrl" class="input-field" placeholder="https://... أو رقم الواتساب الدولي">
+            <input type="text" id="accUrl" class="inp" placeholder="https://... أو رقم الهاتف">
           </div>
-          <div class="form-group">
-            <label>اسم العرض (يظهر في وضع القائمة)</label>
-            <input type="text" id="socialLabel" class="input-field" placeholder="مثال: تواصل واتساب">
-          </div>
-          <button type="button" class="btn btn-primary" onclick="saveSocialItem()">حفظ الحساب</button>
+          <button type="button" class="btn btn-main" onclick="saveAccount()">حفظ الحساب</button>
         </div>
-        <div id="socialsAdminList"></div>
+        <div id="accList"></div>
       </div>
 
-      <!-- Tab 3: Works Slider -->
-      <div class="tab-pane" id="tab-works">
-        <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:16px; border:1px solid rgba(255,255,255,0.1); margin-bottom:16px;">
-          <h4 style="font-size:0.9rem; margin-bottom:10px;">إضافة عمل جديد (صورة عمودية)</h4>
-          <div class="form-group">
-            <label>رابط الصورة العمودية (URL)</label>
-            <input type="text" id="workImgUrl" class="input-field" placeholder="https://...">
+      <!-- Works Slider -->
+      <div class="d-pane" id="pane-portfolio">
+        <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:16px; padding:14px; margin-bottom:16px;">
+          <h4 style="font-size:0.92rem; margin-bottom:10px; text-align:right;">إضافة عمل جديد (صورة عمودية)</h4>
+          <div class="field">
+            <label>رابط الصورة العمودية</label>
+            <input type="text" id="workUrl" class="inp" placeholder="https://...">
           </div>
-          <div class="form-group">
-            <label>عنوان العمل (اختياري)</label>
-            <input type="text" id="workTitle" class="input-field" placeholder="مثال: هوية بصرية متكاملة">
+          <div class="field">
+            <label>عنوان العمل</label>
+            <input type="text" id="workLabel" class="inp" placeholder="مثال: هوية بصرية">
           </div>
-          <button type="button" class="btn btn-primary" onclick="addWorkItem()">إضافة للسلايدر</button>
+          <button type="button" class="btn btn-main" onclick="addWork()">إضافة للسلايدر</button>
         </div>
-        <div id="worksAdminList"></div>
+        <div id="workList"></div>
       </div>
 
-      <!-- Tab 4: Export for GitHub -->
-      <div class="tab-pane" id="tab-export">
-        <div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:16px; border-radius:16px; text-align:right; line-height:1.65; font-size:0.86rem; margin-bottom:16px;">
-          <strong>طريقة حفظ تعديلاتك نهائياً على GitHub:</strong><br>
-          لأن GitHub Pages يستضيف ملفات ثابتة، فإن التعديلات التي تجريها هنا تُحفظ في متصفحك فقط حتى تقوم بتحميل الملف المُحدّث واستبداله في مستودعك.
+      <!-- Save & Export -->
+      <div class="d-pane" id="pane-publish">
+        <div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); border-radius:16px; padding:14px; font-size:0.85rem; line-height:1.65; text-align:right; margin-bottom:14px;">
+          تُحفظ تغييراتك تلقائياً في متصفحك الحالي، ولنشرها للجميع على رابط GitHub الخاص بك، قم بتحميل أو نسخ ملف <strong>index.html</strong> المُحدّث واستبداله داخل المستودع.
         </div>
-        <button type="button" class="btn btn-primary" style="margin-bottom:10px;" onclick="downloadUpdatedHTML()">⬇️ تحميل ملف index.html المُحدّث</button>
-        <button type="button" class="btn btn-secondary" style="width:100%;" onclick="copyUpdatedHTML()">📋 نسخ كود HTML المُحدّث للحافظة</button>
+        <button type="button" class="btn btn-main" style="margin-bottom:10px;" onclick="downloadFile()">⬇️ تحميل ملف index.html النهائي</button>
+        <button type="button" class="btn btn-sec" style="width:100%;" onclick="copyCode()">📋 نسخ الكود النهائي</button>
       </div>
     </div>
   </div>
 
-  <script id="app-state" type="application/json">
+  <script id="state-data" type="application/json">
   {
     "name": "أنس أبوالفتوح",
     "verified": true,
@@ -739,332 +706,19 @@
   </script>
 
   <script>
-    const ADMIN_PASS = "anas12345";
-    let isAdminAuthenticated = false;
-    let state = JSON.parse(document.getElementById('app-state').textContent);
+    const PASS_KEY = "anas12345";
+    const STORAGE_KEY = "anas_glass_bio_state_v1";
+    let isUnlocked = false;
+    let data = JSON.parse(document.getElementById('state-data').textContent);
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) data = Object.assign(data, JSON.parse(saved));
+    } catch (e) {}
 
     const ICONS = {
       whatsapp: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.129c-.246.693-1.432 1.326-1.988 1.41-.512.077-1.16.109-1.871-.117-.432-.137-.986-.32-1.696-.627-2.984-1.289-4.933-4.294-5.082-4.492-.149-.198-1.214-1.615-1.214-3.081 0-1.466.768-2.187 1.041-2.485.273-.298.595-.372.794-.372.198 0 .397.002.57.01.183.009.428-.069.669.511.248.595.843 2.058.917 2.207.074.149.124.323.025.521-.099.198-.149.323-.298.496-.149.174-.313.388-.447.521-.149.149-.304.31-.13.608.174.298.771 1.272 1.656 2.061 1.138 1.015 2.097 1.329 2.395 1.478.298.149.471.124.645-.074.174-.198.744-.868.942-1.166.198-.298.397-.248.669-.149.273.099 1.736.819 2.034.968.298.149.496.223.57.347.074.124.074.719-.172 1.412z"/></svg>`,
       instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`,
       tiktok: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
       snapchat: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-3.1 0-5.4 2.2-5.4 5.3 0 .8.1 1.6.3 2.3-.3.2-.7.3-1.1.3-.5 0-.9.3-1 .8-.1.5.2 1 .7 1.2.6.2 1.1.5 1.3.9.2.5-.2 1.2-1 2.1-.9 1-2.1 1.6-3.2 1.8-.4.1-.7.4-.7.8 0 .4.3.8.7.9 1.1.2 2.1.5 2.7 1 .3.3.5.7.6 1.1.1.4.5.6.9.6.4 0 .9-.1 1.5-.2.7-.1 1.4-.2 2.2.1.6.2 1.1.5 1.5.5s.9-.3 1.5-.5c.8-.3 1.5-.2 2.2-.1.6.1 1.1.2 1.5.2.4 0 .8-.2.9-.6.1-.4.3-.8.6-1.1.6-.5 1.6-.8 2.7-1 .4-.1.7-.5.7-.9 0-.4-.3-.7-.7-.8-1.1-.2-2.3-.8-3.2-1.8-.8-.9-1.2-1.6-1-2.1.2-.4.7-.7 1.3-.9.5-.2.8-.7.7-1.2-.1-.5-.5-.8-1-.8-.4 0-.8-.1-1.1-.3.2-.7.3-1.5.3-2.3C17.4 4.2 15.1 2 12 2z"/></svg>`,
-      facebook: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>`,
-      behance: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>`,
-      x: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
-      linkedin: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
-      website: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`
-    };
-
-    function applyColors() {
-      const r = document.documentElement.style;
-      r.setProperty('--accent', state.colors.accent);
-      r.setProperty('--bg-start', state.colors.bgStart);
-      r.setProperty('--bg-mid', state.colors.bgMid);
-      r.setProperty('--bg-end', state.colors.bgEnd);
-    }
-
-    function renderLanding() {
-      applyColors();
-      document.getElementById('profileAvatar').src = state.avatar;
-      document.getElementById('profileName').textContent = state.name;
-      document.getElementById('verifiedBadge').style.display = state.verified ? 'inline-flex' : 'none';
-      document.getElementById('profileBio').textContent = state.bio;
-
-      const socialsHTML = `
-        <div class="socials ${state.socialLayout === 'list' ? 'list-layout' : ''}">
-          ${state.socials.filter(s => s.visible).map(s => `
-            <a href="${s.url}" target="_blank" rel="noopener" class="social-btn" title="${s.label}">
-              ${ICONS[s.platform] || ICONS.website}
-              <span class="social-label">${s.label}</span>
-            </a>
-          `).join('')}
-        </div>
-      `;
-
-      const worksHTML = state.works.length ? `
-        <section class="works-section">
-          <div class="section-header">
-            <h2>أعمالي</h2>
-            <div class="slider-controls">
-              <button type="button" class="slider-btn" onclick="scrollWorks(170)">‹</button>
-              <button type="button" class="slider-btn" onclick="scrollWorks(-170)">›</button>
-            </div>
-          </div>
-          <div class="works-track" id="worksTrack">
-            ${state.works.map(w => `
-              <div class="work-slide" onclick="openLightbox('${w.image}')">
-                <img src="${w.image}" alt="${w.title || 'عمل'}">
-                ${w.title ? `<div class="work-caption">${w.title}</div>` : ''}
-              </div>
-            `).join('')}
-          </div>
-        </section>
-      ` : '';
-
-      document.getElementById('dynamicSections').innerHTML =
-        state.sectionOrder === 'works-first' ? (worksHTML + socialsHTML) : (socialsHTML + worksHTML);
-    }
-
-    function scrollWorks(delta) {
-      const track = document.getElementById('worksTrack');
-      if (track) track.scrollBy({ left: delta, behavior: 'smooth' });
-    }
-
-    function openLightbox(src) {
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightbox').classList.add('open');
-    }
-
-    // Secret Triggers (5 Taps on Avatar, #admin hash, or Ctrl+Shift+L)
-    let tapCount = 0;
-    let tapTimer = null;
-    document.getElementById('avatarTrigger').addEventListener('click', () => {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { tapCount = 0; }, 1800);
-      if (tapCount >= 5) {
-        tapCount = 0;
-        triggerAdminAccess();
-      }
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l') {
-        e.preventDefault();
-        triggerAdminAccess();
-      }
-    });
-
-    window.addEventListener('hashchange', () => {
-      if (window.location.hash === '#admin') triggerAdminAccess();
-    });
-
-    function triggerAdminAccess() {
-      if (isAdminAuthenticated) {
-        openAdminPanel();
-      } else {
-        document.getElementById('loginError').style.display = 'none';
-        document.getElementById('passwordInput').value = '';
-        document.getElementById('loginModal').classList.add('open');
-        setTimeout(() => document.getElementById('passwordInput').focus(), 100);
-      }
-    }
-
-    function closeLoginModal() {
-      document.getElementById('loginModal').classList.remove('open');
-    }
-
-    function verifyPassword() {
-      const val = document.getElementById('passwordInput').value.trim();
-      if (val === ADMIN_PASS) {
-        isAdminAuthenticated = true;
-        closeLoginModal();
-        document.getElementById('floatingAdminBtn').classList.add('visible');
-        openAdminPanel();
-      } else {
-        document.getElementById('loginError').style.display = 'block';
-      }
-    }
-
-    function openAdminPanel() {
-      populateAdminFields();
-      document.getElementById('adminPanel').classList.add('open');
-    }
-
-    function closeAdminPanel() {
-      document.getElementById('adminPanel').classList.remove('open');
-    }
-
-    function logoutAdmin() {
-      isAdminAuthenticated = false;
-      closeAdminPanel();
-      document.getElementById('floatingAdminBtn').classList.remove('visible');
-      if (window.location.hash === '#admin') {
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-    }
-
-    function switchTab(tabId, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tab-' + tabId).classList.add('active');
-    }
-
-    function populateAdminFields() {
-      document.getElementById('editAvatar').value = state.avatar;
-      document.getElementById('editName').value = state.name;
-      document.getElementById('editVerified').checked = state.verified;
-      document.getElementById('editBio').value = state.bio;
-      document.getElementById('editSocialLayout').value = state.socialLayout;
-      document.getElementById('editSectionOrder').value = state.sectionOrder;
-      document.getElementById('editAccent').value = state.colors.accent;
-      document.getElementById('editBgStart').value = state.colors.bgStart;
-      document.getElementById('editBgMid').value = state.colors.bgMid;
-      document.getElementById('editBgEnd').value = state.colors.bgEnd;
-      renderSocialsAdmin();
-      renderWorksAdmin();
-    }
-
-    function updateLiveState() {
-      state.avatar = document.getElementById('editAvatar').value;
-      state.name = document.getElementById('editName').value;
-      state.verified = document.getElementById('editVerified').checked;
-      state.bio = document.getElementById('editBio').value;
-      state.socialLayout = document.getElementById('editSocialLayout').value;
-      state.sectionOrder = document.getElementById('editSectionOrder').value;
-      state.colors.accent = document.getElementById('editAccent').value;
-      state.colors.bgStart = document.getElementById('editBgStart').value;
-      state.colors.bgMid = document.getElementById('editBgMid').value;
-      state.colors.bgEnd = document.getElementById('editBgEnd').value;
-      renderLanding();
-    }
-
-    function renderSocialsAdmin() {
-      const list = document.getElementById('socialsAdminList');
-      list.innerHTML = state.socials.map((s, idx) => `
-        <div class="item-card" style="opacity:${s.visible ? '1' : '0.5'}">
-          <div class="item-info">
-            <strong>${s.label} (${s.platform})</strong>
-            <span>${s.url}</span>
-          </div>
-          <div class="item-actions">
-            <button type="button" class="mini-btn" onclick="moveSocial(${idx}, -1)">↑</button>
-            <button type="button" class="mini-btn" onclick="moveSocial(${idx}, 1)">↓</button>
-            <button type="button" class="mini-btn" onclick="toggleSocial(${idx})">${s.visible ? 'إخفاء' : 'إظهار'}</button>
-            <button type="button" class="mini-btn" onclick="editSocial(${idx})">تعديل</button>
-            <button type="button" class="mini-btn" style="color:#fca5a5;" onclick="deleteSocial(${idx})">حذف</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function saveSocialItem() {
-      const idx = parseInt(document.getElementById('socialEditIndex').value, 10);
-      const platform = document.getElementById('socialPlatform').value;
-      let url = document.getElementById('socialUrl').value.trim();
-      const label = document.getElementById('socialLabel').value.trim() || platform;
-
-      if (!url) return;
-      if (platform === 'whatsapp' && !url.startsWith('http')) {
-        const digits = url.replace(/\D/g, '');
-        url = 'https://wa.me/' + digits;
-      }
-
-      if (idx >= 0) {
-        state.socials[idx] = { ...state.socials[idx], platform, url, label };
-        document.getElementById('socialEditIndex').value = '-1';
-      } else {
-        state.socials.push({ platform, url, label, visible: true });
-      }
-
-      document.getElementById('socialUrl').value = '';
-      document.getElementById('socialLabel').value = '';
-      renderSocialsAdmin();
-      renderLanding();
-    }
-
-    function editSocial(idx) {
-      const s = state.socials[idx];
-      document.getElementById('socialEditIndex').value = idx;
-      document.getElementById('socialPlatform').value = s.platform;
-      document.getElementById('socialUrl').value = s.url;
-      document.getElementById('socialLabel').value = s.label;
-    }
-
-    function toggleSocial(idx) {
-      state.socials[idx].visible = !state.socials[idx].visible;
-      renderSocialsAdmin();
-      renderLanding();
-    }
-
-    function moveSocial(idx, dir) {
-      const target = idx + dir;
-      if (target < 0 || target >= state.socials.length) return;
-      [state.socials[idx], state.socials[target]] = [state.socials[target], state.socials[idx]];
-      renderSocialsAdmin();
-      renderLanding();
-    }
-
-    function deleteSocial(idx) {
-      state.socials.splice(idx, 1);
-      renderSocialsAdmin();
-      renderLanding();
-    }
-
-    function renderWorksAdmin() {
-      const list = document.getElementById('worksAdminList');
-      list.innerHTML = state.works.map((w, idx) => `
-        <div class="item-card">
-          <img src="${w.image}" style="width:42px; height:60px; object-fit:cover; border-radius:8px;">
-          <div class="item-info">
-            <strong>${w.title || 'بدون عنوان'}</strong>
-            <span>${w.image}</span>
-          </div>
-          <div class="item-actions">
-            <button type="button" class="mini-btn" onclick="moveWork(${idx}, -1)">↑</button>
-            <button type="button" class="mini-btn" onclick="moveWork(${idx}, 1)">↓</button>
-            <button type="button" class="mini-btn" style="color:#fca5a5;" onclick="deleteWork(${idx})">حذف</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function addWorkItem() {
-      const image = document.getElementById('workImgUrl').value.trim();
-      const title = document.getElementById('workTitle').value.trim();
-      if (!image) return;
-      state.works.push({ image, title });
-      document.getElementById('workImgUrl').value = '';
-      document.getElementById('workTitle').value = '';
-      renderWorksAdmin();
-      renderLanding();
-    }
-
-    function moveWork(idx, dir) {
-      const target = idx + dir;
-      if (target < 0 || target >= state.works.length) return;
-      [state.works[idx], state.works[target]] = [state.works[target], state.works[idx]];
-      renderWorksAdmin();
-      renderLanding();
-    }
-
-    function deleteWork(idx) {
-      state.works.splice(idx, 1);
-      renderWorksAdmin();
-      renderLanding();
-    }
-
-    function generateCleanHTML() {
-      const clone = document.documentElement.cloneNode(true);
-      clone.querySelector('#app-state').textContent = '\n  ' + JSON.stringify(state, null, 2) + '\n  ';
-      clone.querySelector('#adminPanel').classList.remove('open');
-      clone.querySelector('#loginModal').classList.remove('open');
-      clone.querySelector('#lightbox').classList.remove('open');
-      clone.querySelector('#floatingAdminBtn').classList.remove('visible');
-      clone.querySelector('#dynamicSections').innerHTML = '';
-      return '<!DOCTYPE html>\n' + clone.outerHTML;
-    }
-
-    function downloadUpdatedHTML() {
-      const blob = new Blob([generateCleanHTML()], { type: 'text/html;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'index.html';
-      a.click();
-    }
-
-    function copyUpdatedHTML() {
-      navigator.clipboard.writeText(generateCleanHTML()).then(() => {
-        alert('تم نسخ كود HTML المُحدّث بنجاح! الصقه الآن في ملف index.html على GitHub.');
-      });
-    }
-
-    // Initial Render
-    renderLanding();
-    if (window.location.hash === '#admin') {
-      triggerAdminAccess();
-    }
-  </script>
-</body>
-</html>
+      facebook: `<svg viewBox="
