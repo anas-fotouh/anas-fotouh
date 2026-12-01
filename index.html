@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Links</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;min-height:100%;-webkit-text-size-adjust:100%}#app{min-height:100vh;min-height:100dvh}
+.ed #app{margin-left:360px}
+.pg{position:relative;overflow:hidden;color:var(--tx);font-family:-apple-system,"SF Pro Display","Tajawal",system-ui,sans-serif}
+.pg:before,.pg:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--a);filter:blur(80px);opacity:.5}
+.pg:before{top:-80px;left:-60px}.pg:after{bottom:-100px;right:-80px}
+.pg main{position:relative;z-index:1;max-width:440px;margin:auto;padding:calc(64px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:26px}
+.pg .pf{text-align:center}.pg h1{margin:0 0 4px;font-size:clamp(20px,6vw,24px)}.pg p{margin:0;opacity:.8;font-size:14px;line-height:1.5}
+.pg .vb{width:.9em;height:.9em;vertical-align:-.1em;margin-inline-start:6px}
+.pg .av{width:92px;height:92px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:2px solid rgba(255,255,255,.6);box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.pg .av.ph{display:grid;place-items:center;font-size:38px;background:rgba(255,255,255,.25)}
+.pg .so a,.pg .lt{color:var(--tx);text-decoration:none;transition:.25s;background:rgba(255,255,255,var(--g));-webkit-backdrop-filter:blur(var(--b)) saturate(180%);backdrop-filter:blur(var(--b)) saturate(180%);border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 32px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.45)}
+.pg .lt{position:absolute;z-index:2;top:calc(14px + env(safe-area-inset-top));inset-inline-end:14px;padding:9px 16px;border-radius:999px;font:700 13px inherit;font-family:inherit;cursor:pointer}
+.pg .so a:hover{transform:translateY(-3px) scale(1.04)}.pg .so svg{width:24px;height:24px;flex:none}
+.pg .so.icons{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.pg .so.icons a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center}.pg .so.icons span{display:none}
+.pg .so.list{display:flex;flex-direction:column;gap:10px}.pg .so.list a{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:var(--r);font-weight:700}
+.pg .wt{font-size:16px;margin:0 0 14px;text-align:center}
+.pg .mq{overflow:hidden;margin:0 -16px;direction:ltr}.pg .tr{display:flex;width:max-content;animation:mq var(--d) linear infinite}.pg .mq:hover .tr{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.pg .wk{display:block;flex:none;width:clamp(104px,32vw,148px);aspect-ratio:9/16;margin:0 7px;border-radius:calc(var(--r)*.7);background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.4);box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.pg .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pg .gr .wk{width:auto;margin:0}
+/* admin */
+#ad{display:none;position:fixed;top:0;bottom:0;left:0;width:360px;max-width:100%;background:rgba(14,16,22,.96);color:#eee;overflow:auto;padding:14px;z-index:99;font-family:system-ui,sans-serif;font-size:14px;box-sizing:border-box}
+#ad *{box-sizing:border-box}#ad input,#ad select,#ad button{font:inherit;padding:8px 11px;border-radius:10px;border:1px solid #333;background:#1b1e25;color:#eee}
+#ad button{cursor:pointer}#ad .p{background:#0a84ff;border:0}#ad input[type=file]{width:100%;max-width:100%;font-size:13px}
+#ad details{background:#161920;border-radius:14px;padding:12px;margin-bottom:10px}#ad summary{font-weight:700;cursor:pointer}
+#ad .r{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}#ad .r>label{min-width:92px;font-size:13px;opacity:.8}
+#ad .r input:not([type]),#ad .r input[type=password]{flex:1;min-width:100px}#ad input[type=color]{padding:0;width:42px;height:34px}
+#ad .it{display:flex;gap:5px;align-items:center;flex-wrap:wrap;background:#1b1e25;border-radius:12px;padding:7px;margin-top:8px}#ad .it svg{width:20px;flex:none}#ad .it input{flex:1 1 100px;min-width:0}#ad .it button{padding:5px 8px}
+#ad .th{width:34px;height:60px;border-radius:6px;background-size:cover;flex:none}#ad .top{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+#msg{margin:0 0 10px;font-size:13px;color:#7dd3fc}#ad small{opacity:.6;display:block;margin-top:8px;line-height:1.7}
+@media(max-width:760px){.ed #app{margin-left:0;margin-bottom:62vh}#ad{top:auto;height:62vh;width:100%;border-radius:20px 20px 0 0}#ad input,#ad select,#ad button{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="app" class="pg"></div>
+<div id="ad" dir="ltr"></div>
+<script id="cfg" type="application/json">{}</script>
+<script>
+const $=id=>document.getElementById(id),A=$('app');
+const P=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC={
+instagram:P('<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".6"/>'),
+tiktok:P('<path d="M14.5 3v11.5a4.2 4.2 0 1 1-4.2-4.2"/><path d="M14.5 3c.4 2.6 2.2 4.4 5 4.6"/>'),
+snapchat:P('<path d="M12 3c3 0 5 2 5 5v2.5c0 .8.8 1.5 2 1.8-.5 1-1.5 1.4-2.5 1.6.3 1 1 1.6 2.2 2-.9.9-2.3 1-3.2 1.2-.4.6-1 1.4-3.5 1.4s-3.1-.8-3.5-1.4c-.9-.2-2.3-.3-3.2-1.2 1.2-.4 1.9-1 2.2-2-1-.2-2-.6-2.5-1.6 1.2-.3 2-1 2-1.8V8c0-3 2-5 5-5z"/>'),
+facebook:P('<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>'),
+linkedin:P('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>'),
+link:P('<path d="M10 13.5a4.5 4.5 0 0 0 6.4.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.5 1.5M14 10.5a4.5 4.5 0 0 0-6.4-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.5-1.5"/>')};
+const NM={instagram:'Instagram',tiktok:'TikTok',snapchat:'Snapchat',facebook:'Facebook',linkedin:'LinkedIn',link:'Other link'};
+const NMA={instagram:'إنستجرام',tiktok:'تيك توك',snapchat:'سناب شات',facebook:'فيسبوك',linkedin:'لينكد إن',link:'رابط'};
+const SN={profile:'Photo & name',socials:'Accounts',works:'Works'};
+const PR={Blue:['#0b1d3a','#1b4b8f','#5ac8fa','#ffffff'],Sunset:['#2b1055','#d53a6b','#ff9f5a','#ffffff'],Green:['#06251c','#0f6b4f','#34d399','#ffffff'],Light:['#e9eef9','#f8e8f4','#0a84ff','#1c1c1e']};
+const DEF={name:'Your Name',name_ar:'اسمك هنا',bio:'Graphic Designer & Growth Strategist',bio_ar:'مصمم جرافيك ومستشار نمو',avatar:'',worksTitle:'My Work',worksTitle_ar:'أعمالي',
+theme:{bg1:'#0b1d3a',bg2:'#1b4b8f',accent:'#5ac8fa',text:'#ffffff',glass:.16,blur:22,radius:24},
+layout:{order:['profile','socials','works'],socials:'icons',works:'marquee',speed:4},
+socials:['instagram','tiktok','snapchat','facebook','linkedin'].map(t=>({t,l:NM[t],la:NMA[t],url:'',v:true})),
+works:[0,1,2,3,4,5].map(()=>({img:'',v:true}))};
+const norm=j=>{const d=JSON.parse(JSON.stringify(DEF));return{...d,...j,theme:{...d.theme,...j.theme},layout:{...d.layout,...j.layout}}};
+const VB=`<svg class="vb" viewBox="0 0 24 24" aria-label="Verified"><rect x="4" y="4" width="16" height="16" rx="4" fill="#1d9bf0"/><rect x="4" y="4" width="16" height="16" rx="4" fill="#1d9bf0" transform="rotate(45 12 12)"/><path d="M8 12.3l2.7 2.7L16 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hr=u=>!u?'#':/^(https?:|mailto:|tel:)/i.test(u)?u:'https://'+u;
+let C=norm(JSON.parse($('cfg').textContent||'{}')),dirty=0,LG=localStorage.getItem('lang')||'en';
+const T=(e,a)=>LG=='ar'&&a?a:e;
+function tl(){LG=LG=='en'?'ar':'en';localStorage.setItem('lang',LG);render()}
+function render(){
+const c=C,t=c.theme,L=c.layout,ar=LG=='ar',nm=T(c.name,c.name_ar);A.dir=ar?'rtl':'ltr';document.documentElement.lang=LG;document.title=nm;
+A.style.cssText=`--a:${t.accent};--tx:${t.text};--g:${t.glass};--b:${t.blur}px;--r:${t.radius}px;background:linear-gradient(135deg,${t.bg1},${t.bg2})`;
+const w=c.works.filter(x=>x.v);
+const it=(x,i)=>`<i class=wk style="${x.img?`background-image:url('${x.img}')`:`background:linear-gradient(160deg,hsl(${i*55+200},70%,60%),hsl(${i*55+250},70%,40%))`}"></i>`;
+const S={
+profile:()=>`<div class=pf>${c.avatar?`<img class=av src="${c.avatar}" alt="">`:`<div class="av ph">${esc((nm||'?')[0])}</div>`}<h1>${esc(nm)}${VB}</h1><p>${esc(T(c.bio,c.bio_ar))}</p></div>`,
+socials:()=>`<nav class="so ${L.socials}">${c.socials.filter(s=>s.v).map(s=>`<a href="${esc(hr(s.url))}" target=_blank rel=noopener aria-label="${esc(T(s.l,s.la))}">${IC[s.t]||IC.link}<span>${esc(T(s.l,s.la))}</span></a>`).join('')}</nav>`,
+works:()=>{if(!w.length)return'';let b;
+if(L.works=='grid')b=`<div class=gr>${w.map(it).join('')}</div>`;
+else{const h=Array(Math.ceil(6/w.length)).fill(w).flat(),m=h.map(it).join('');b=`<div class=mq><div class=tr style="--d:${h.length*L.speed}s">${m+m}</div></div>`}
+return`<section><h2 class=wt>${esc(T(c.worksTitle,c.worksTitle_ar))}</h2>${b}</section>`}};
+A.innerHTML=`<button class=lt onclick="tl()">${ar?'English':'العربية'}</button><main>`+L.order.map(k=>S[k]()).join('')+'</main>'}
+render();
+/* ---- hidden admin ---- */
+$('ad').innerHTML=`<div id="lg"><div class="r"><input id="pw" type="password" placeholder="Password"><button class="p" id="go">Enter</button></div></div>
+<div id="ed" hidden>
+<div class="top"><b style="flex:1">Dashboard</b><button class="p" onclick="pub()">Publish</button><button onclick="cl()">✕</button></div>
+<div id="msg"></div>
+<details open><summary>Identity</summary>
+<div class="r"><label>Name</label><input data-p="name"></div>
+<div class="r"><label>الاسم (عربي)</label><input dir="rtl" data-p="name_ar"></div>
+<div class="r"><label>Bio</label><input data-p="bio"></div>
+<div class="r"><label>النبذة (عربي)</label><input dir="rtl" data-p="bio_ar"></div>
+<div class="r"><label>Photo</label><input type="file" accept="image/*" id="av"></div>
+</details>
+<details><summary>Colors & glass</summary>
+<div class="r" id="pr"></div>
+<div class="r"><label>Background 1</label><input type="color" data-p="theme.bg1"><label>Background 2</label><input type="color" data-p="theme.bg2"></div>
+<div class="r"><label>Accent</label><input type="color" data-p="theme.accent"><label>Text</label><input type="color" data-p="theme.text"></div>
+<div class="r"><label>Glass opacity</label><input type="range" min=".04" max=".5" step=".01" data-p="theme.glass"></div>
+<div class="r"><label>Blur</label><input type="range" min="0" max="40" data-p="theme.blur"></div>
+<div class="r"><label>Corner radius</label><input type="range" min="8" max="40" data-p="theme.radius"></div>
+</details>
+<details><summary>Layout & order</summary>
+<div id="ord"></div>
+<div class="r"><label>Accounts style</label><select data-p="layout.socials"><option value="icons">Round icons</option><option value="list">Full-width buttons</option></select></div>
+<div class="r"><label>Works style</label><select data-p="layout.works"><option value="marquee">Moving slides</option><option value="grid">Static grid</option></select></div>
+<div class="r"><label>Seconds / slide</label><input type="range" min="2" max="12" data-p="layout.speed"></div>
+<div class="r"><label>Works title</label><input data-p="worksTitle"></div>
+<div class="r"><label>عنوان الأعمال</label><input dir="rtl" data-p="worksTitle_ar"></div>
+</details>
+<details><summary>Accounts</summary><div id="acc"></div>
+<div class="r"><select id="nt"></select><button onclick="addA()">+ Add account</button></div></details>
+<details><summary>Works (vertical images)</summary>
+<div class="r"><input type="file" multiple accept="image/*" id="wf"></div><div id="wl"></div>
+<small id="st"></small><small>No limit on count. Images are auto-cropped to 9:16 and compressed.</small></details>
+<details><summary>Publishing & security</summary>
+<div class="r"><label>GitHub user</label><input id="gho"></div>
+<div class="r"><label>Repository</label><input id="ghr"></div>
+<div class="r"><label>Branch</label><input id="ghb"></div>
+<div class="r"><label>File name</label><input id="ghf"></div>
+<div class="r"><label>Token</label><input id="ght" type="password"></div>
+<small>Token: GitHub → Settings → Developer settings → Fine-grained tokens, for this repo only, with Contents: Read and write. Stored in this browser only.</small>
+<div class="r"><label>New password</label><input id="np" type="password"><button onclick="chp()">Change</button></div>
+</details></div>`;
+const H0='22e8be9af8ba9329f8bcff7253c2220d0e886bad2c2e8dc4b5d4887d8512adf9',sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const msg=t=>$('msg').textContent=t,op=()=>$('ad').style.display='block';
+if(location.hash=='#admin')op();
+addEventListener('hashchange',()=>location.hash=='#admin'&&op());
+let tp=0,tt;A.addEventListener('click',e=>{if(!e.target.closest('.pf'))return;tp++;clearTimeout(tt);tt=setTimeout(()=>tp=0,1500);if(tp>=5){tp=0;op()}});
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+$('pw').onkeydown=e=>{if(e.key=='Enter')$('go').click()};
+$('go').onclick=async()=>{if(!crypto.subtle)return alert('Open this page over https');
+if(await sha($('pw').value)===(C.pw||H0)){$('lg').remove();$('ed').hidden=false;document.body.classList.add('ed');gh();ui()}
+else{$('pw').value='';$('pw').placeholder='Wrong password'}};
+function cl(){if(dirty&&!confirm('You have unpublished changes. Leave anyway?'))return;dirty=0;history.replaceState(0,'',location.pathname);location.reload()}
+function gh(){const h=location.hostname,o=h.endsWith('github.io')?h.split('.')[0]:'',p=location.pathname.split('/');
+const d={gho:o,ghr:o?(p[1]&&!p[1].includes('.')?p[1]:o+'.github.io'):'',ghb:'main',ghf:p[p.length-1].endsWith('.html')?p[p.length-1]:'index.html'};
+for(const k in d)$(k).value=localStorage.getItem('gh_'+k)||d[k];$('ght').value=localStorage.getItem('gh_ght')||''}
+const rz=(f,w,h,q)=>new Promise(r=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const s=Math.max(w/i.width,h/i.height);c.getContext('2d').drawImage(i,(w-i.width*s)/2,(h-i.height*s)/2,i.width*s,i.height*s);r(c.toDataURL('image/jpeg',q))};i.src=URL.createObjectURL(f)});
+$('av').onchange=async e=>{C.avatar=await rz(e.target.files[0],320,320,.82);save()};
+$('wf').onchange=async e=>{C.works=C.works.filter(w=>w.img);for(const f of e.target.files)C.works.push({img:await rz(f,400,711,.72),v:true});e.target.value='';ui();save()};
+const save=()=>{dirty=1;render()};
+const mv=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];ui();save()};
+const bt=(a,i)=>`<button onclick="mv(${a},${i},-1)">↑</button><button onclick="mv(${a},${i},1)">↓</button>`;
+const pre=n=>{[C.theme.bg1,C.theme.bg2,C.theme.accent,C.theme.text]=PR[n];ui();save()};
+const addA=()=>{const t=$('nt').value;C.socials.push({t,l:NM[t],la:NMA[t],url:'',v:true});ui();save()};
+function ui(){
+document.querySelectorAll('#ad [data-p]').forEach(e=>{const p=e.dataset.p;e.value=p.split('.').reduce((a,k)=>a[k],C);e.oninput=()=>{let a=C,k=p.split('.');while(k.length>1)a=a[k.shift()];a[k[0]]=e.type=='range'?+e.value:e.value;save()}});
+$('pr').innerHTML=Object.keys(PR).map(n=>`<button onclick="pre('${n}')">${n}</button>`).join('');
+$('nt').innerHTML=Object.entries(NM).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('ord').innerHTML=C.layout.order.map((k,i)=>`<div class="it"><b style="flex:1">${SN[k]}</b>${bt('C.layout.order',i)}</div>`).join('');
+$('acc').innerHTML=C.socials.map((s,i)=>`<div class="it">${IC[s.t]||IC.link}<input value="${esc(s.l)}" placeholder="Label" oninput="C.socials[${i}].l=this.value;save()"><input dir="rtl" value="${esc(s.la)}" placeholder="التسمية" oninput="C.socials[${i}].la=this.value;save()"><input dir="ltr" value="${esc(s.url)}" placeholder="URL" oninput="C.socials[${i}].url=this.value;save()">${bt('C.socials',i)}<button onclick="C.socials[${i}].v=!C.socials[${i}].v;ui();save()">${s.v?'👁':'🚫'}</button><button onclick="C.socials.splice(${i},1);ui();save()">🗑</button></div>`).join('');
+$('wl').innerHTML=C.works.map((w,i)=>`<div class="it"><div class="th" style="${w.img?`background-image:url('${w.img}')`:'background:#446'}"></div><b style="flex:1">Work ${i+1}</b>${bt('C.works',i)}<button onclick="C.works[${i}].v=!C.works[${i}].v;ui();save()">${w.v?'👁':'🚫'}</button><button onclick="C.works.splice(${i},1);ui();save()">🗑</button></div>`).join('');
+const mb=JSON.stringify(C).length/1048576;$('st').textContent=`${C.works.filter(w=>w.img).length} works · page size ≈ ${mb.toFixed(1)} MB${mb>8?' — heavy for mobile, consider fewer works':''}`}
+async function chp(){const v=$('np').value;if(v.length<8)return msg('Use at least 8 characters');C.pw=await sha(v);save();msg('Done — press Publish to activate it');$('np').value=''}
+async function pub(){const g=k=>$(k).value.trim(),ks=['gho','ghr','ghb','ghf','ght'];ks.forEach(k=>localStorage.setItem('gh_'+k,g(k)));
+const o=g('gho'),r=g('ghr'),b=g('ghb')||'main',f=g('ghf')||'index.html',u=`https://api.github.com/repos/${o}/${r}/contents/${f}?ref=${b}`,h={Authorization:'Bearer '+g('ght'),'X-GitHub-Api-Version':'2022-11-28'};
+if(!o||!r||!g('ght'))return msg('Fill in the publishing details (open “Publishing & security”)');msg('Publishing...');
+try{const m=await fetch(u,{headers:{...h,Accept:'application/vnd.github+json'}});if(!m.ok)throw Error('Cannot reach the file ('+m.status+')');const sh=(await m.json()).sha;
+const raw=await(await fetch(u,{headers:{...h,Accept:'application/vnd.github.raw+json'}})).text();
+const RX=/(<script id="cfg" type="application\/json">)[\s\S]*?(<\/script>)/;if(!RX.test(raw))throw Error('The file on GitHub is not a copy of this page');
+const j=JSON.stringify(C).replace(/</g,'\\u003c'),out=raw.replace(RX,(_,a,z)=>a+j+z);
+const p=await fetch(u.split('?')[0],{method:'PUT',headers:h,body:JSON.stringify({message:'update landing',content:btoa(unescape(encodeURIComponent(out))),sha:sh,branch:b})});
+if(!p.ok)throw Error('Save failed ('+p.status+')');dirty=0;msg('Published ✓ Visitors see it within a minute or so')}catch(e){msg('Error: '+e.message)}}
+</script>
+</body>
+</html>
